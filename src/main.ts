@@ -1,4 +1,4 @@
-import { MAX_PEOPLE, describeShares, formatCents, parseMoney, parsePercent, splitBill, validate } from './split';
+import { MAX_PEOPLE, describeShares, formatCents, parseMoney, parsePercent, splitBill, summarize, validate } from './split';
 
 declare const __APP_VERSION__: string;
 
@@ -18,6 +18,9 @@ const people = byId<HTMLInputElement>('people');
 const each = byId<HTMLParagraphElement>('each');
 const tipAmount = byId<HTMLElement>('tip-amount');
 const total = byId<HTMLElement>('total');
+const copy = byId<HTMLButtonElement>('copy');
+const copyStatus = byId<HTMLParagraphElement>('copy-status');
+let summary = '';
 
 byId('version').textContent = __APP_VERSION__;
 
@@ -38,6 +41,9 @@ function peopleCount(): number {
 }
 
 function clearResult(message: string): void {
+  summary = '';
+  copy.disabled = true;
+  copyStatus.textContent = '';
   each.textContent = message;
   tipAmount.textContent = formatCents(0);
   total.textContent = formatCents(0);
@@ -57,7 +63,11 @@ function update(): void {
   const problem = validate({ billCents, tipPercent, people: count });
   if (problem) return clearResult(problem);
 
-  const result = splitBill({ billCents, tipPercent, people: count });
+  const input = { billCents, tipPercent, people: count };
+  const result = splitBill(input);
+  summary = summarize(input, result);
+  copy.disabled = false;
+  copyStatus.textContent = '';
   each.textContent = describeShares(result.shares);
   tipAmount.textContent = formatCents(result.tipCents);
   total.textContent = formatCents(result.totalCents);
@@ -69,7 +79,18 @@ function stepPeople(delta: number): void {
   update();
 }
 
+async function copySummary(): Promise<void> {
+  if (!summary) return;
+  try {
+    await navigator.clipboard.writeText(summary);
+    copyStatus.textContent = 'Copied. Paste it into your group chat.';
+  } catch {
+    copyStatus.textContent = summary; // no clipboard access: show the line so it can be copied by hand
+  }
+}
+
 form.addEventListener('input', update);
+copy.addEventListener('click', () => void copySummary());
 form.addEventListener('change', update);
 form.addEventListener('submit', (event) => event.preventDefault());
 byId('fewer').addEventListener('click', () => stepPeople(-1));

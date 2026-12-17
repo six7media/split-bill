@@ -89,6 +89,24 @@ const personas = {
     await page.getByLabel('Bill amount').fill(typed);
     return { typed, cents, habit: 'pasted receipt line', tip: 20, people: 2 };
   },
+  async edge(page) { // tries values the app must refuse with a clear message, not a wrong answer
+    const [field, value] = pick([['People', '0'], ['People', '150'], ['Bill amount', '2000000'], ['Bill amount', '-40'], ['People', '']]);
+    if (field === 'People') await page.getByLabel('Bill amount').fill('60');
+    await page.getByLabel(field).fill(value);
+    return { typed: `${field}=${value}`, habit: 'out of range', refuse: true, tip: 20, people: 2, cents: 0 };
+  },
+  async copier(page) { // splits, then copies the summary for the group chat
+    const a = { typed: '86.40', cents: 8640, habit: 'plain' };
+    await page.getByLabel('Bill amount').fill(a.typed);
+    await page.getByLabel('People').fill('4');
+    const copy = page.getByRole('button', { name: 'Copy summary' });
+    if (await copy.count()) {
+      await copy.click();
+      await page.waitForTimeout(100);
+      a.copied = await page.getByRole('status').textContent();
+    }
+    return { ...a, tip: 20, people: 4 };
+  },
 };
 
 const browsers = { chromium: await chromium.launch(), firefox: await firefox.launch() };
@@ -122,6 +140,13 @@ async function visit(n) {
     const shown = { each: await page.locator('#each').textContent(), tip: await page.locator('#tip-amount').textContent(), total: await page.locator('#total').textContent(),
       billError: await page.locator('#bill-error').isVisible() ? await page.locator('#bill-error').textContent() : null };
     record.shown = shown;
+    if (intent.refuse) {
+      const refused = shown.total === '$0.00' && !/pays/.test(shown.each ?? '');
+      record.verdict = refused ? 'right' : 'WRONG';
+      record.problems = problems;
+      await context.close();
+      return record;
+    }
     const want = expected(intent.cents, intent.tip, intent.people);
     const okTotal = shown.total === money(want.total);
     const okTip = shown.tip === money(want.tipCents);

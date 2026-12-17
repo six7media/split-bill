@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeShares, formatCents, parseMoney, parsePercent, splitBill, validate } from '../../src/split';
+import { describeShares, formatCents, parseMoney, parsePercent, splitBill, summarize, validate } from '../../src/split';
 
 describe('parseMoney', () => {
   it.each([
@@ -66,5 +66,14 @@ describe('wording', () => {
     expect(describeShares([{ cents: 5000, count: 1 }])).toBe('You pay $50.00');
     expect(describeShares([{ cents: 2000, count: 3 }])).toBe('Each person pays $20.00');
     expect(describeShares([{ cents: 3334, count: 1 }, { cents: 3333, count: 2 }])).toBe('1 person pays $33.34 and 2 people pay $33.33');
+  });
+});
+
+describe('summarize', () => {
+  it('writes one line for a group chat', () => {
+    const input = { billCents: 10000, tipPercent: 18, people: 3 };
+    expect(summarize(input, splitBill(input))).toBe('Bill $100.00 + 18% tip ($18.00) = $118.00, split 3 ways: 1 person pays $39.34 and 2 people pay $39.33.');
+    const solo = { billCents: 4250, tipPercent: 12.5, people: 1 };
+    expect(summarize(solo, splitBill(solo))).toBe('Bill $42.50 + 12.5% tip ($5.31) = $47.81, for 1 person: You pay $47.81.');
   });
 });

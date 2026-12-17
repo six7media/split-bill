@@ -96,3 +96,11 @@ export function describeShares(shares: Share[]): string {
   }
   return shares.map(({ cents, count }) => `${count} ${count === 1 ? 'person pays' : 'people pay'} ${formatCents(cents)}`).join(' and ');
 }
+
+/** One line to paste into a group chat. */
+export function summarize(input: SplitInput, result: SplitResult): string {
+  const tip = `${Number(input.tipPercent.toFixed(2))}% tip`;
+  const split = input.people === 1 ? 'for 1 person' : `split ${input.people} ways`;
+  return `Bill ${formatCents(input.billCents)} + ${tip} (${formatCents(result.tipCents)}) = ${formatCents(result.totalCents)}, ${split}: ` +
+    `${describeShares(result.shares)}.`;
+}

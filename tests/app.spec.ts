@@ -40,6 +40,19 @@ test('reads a decimal comma and a pasted receipt line', async ({ page }) => {
   await expect(page.locator('#total')).toHaveText('$101.04');
 });
 
+test('copies a one-line summary', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'clipboard permissions are granted only in Chromium here');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const copy = page.getByRole('button', { name: 'Copy summary' });
+  await expect(copy).toBeDisabled();
+  await page.getByLabel('Bill amount').fill('100');
+  await page.getByText('18%', { exact: true }).click();
+  await page.getByRole('button', { name: 'One more person' }).click();
+  await copy.click();
+  await expect(page.getByRole('status')).toHaveText('Copied. Paste it into your group chat.');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Bill $100.00 + 18% tip ($18.00) = $118.00, split 3 ways: 1 person pays $39.34 and 2 people pay $39.33.');
+});
+
 test('explains an amount it cannot read', async ({ page }) => {
   await page.getByLabel('Bill amount').fill('twelve');
   await expect(page.locator('#bill-error')).toBeVisible();

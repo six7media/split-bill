@@ -1,6 +1,6 @@
 {
   "name": "split-bill",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Split a restaurant bill with the tip, to the exact cent",
   "license": "GPL-3.0-or-later",
