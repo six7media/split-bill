@@ -57,7 +57,7 @@ h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
 .lede { margin: 0 0 1.25rem; color: var(--muted); }
 
 .field { margin: 0 0 1.25rem; padding: 0; border: 0; }
-label, legend { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+label, legend { display: block; font-weight: 600; margin-bottom: 0.4rem; padding: 0; }
 
 input[type="text"], input[type="number"] {
   font: inherit;
@@ -80,14 +80,14 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .money span { position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); font-size: 1.25rem; color: var(--muted); }
 .money input { padding-left: 1.75rem; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
 .chips label { margin: 0; font-weight: 500; }
 .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .chips span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 3.5rem;
+  width: 100%;
   min-height: 44px;
   padding: 0 0.9rem;
   border: 2px solid var(--line);

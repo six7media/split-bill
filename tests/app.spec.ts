@@ -33,6 +33,13 @@ test('takes a custom tip and explains a bad one', async ({ page }) => {
   await expect(page.locator('#each')).toHaveText('Enter a tip percent.');
 });
 
+test('reads a decimal comma and a pasted receipt line', async ({ page }) => {
+  await page.getByLabel('Bill amount').fill('158,80');
+  await expect(page.locator('#total')).toHaveText('$190.56');
+  await page.getByLabel('Bill amount').fill('Total: $84.20');
+  await expect(page.locator('#total')).toHaveText('$101.04');
+});
+
 test('explains an amount it cannot read', async ({ page }) => {
   await page.getByLabel('Bill amount').fill('twelve');
   await expect(page.locator('#bill-error')).toBeVisible();

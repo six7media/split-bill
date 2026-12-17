@@ -4,9 +4,11 @@ import { describeShares, formatCents, parseMoney, parsePercent, splitBill, valid
 describe('parseMoney', () => {
   it.each([
     ['42', 4200], ['42.5', 4250], ['42.05', 4205], ['$1,234.56', 123456], [' 7.05 ', 705], ['.5', 50], ['0', 0], ['10.', 1000],
+    ['158,80', 15880], ['42,5', 4250], ['$ 42', 4200], ['1,234', 123400], ['12,345,678.90', 1234567890],
+    ['Total: $84.20', 8420], ['84.20 USD', 8420], ['TOTAL 98.40', 9840], ['Amount due $1,204.10', 120410], ['42 usd', 4200],
   ])('reads %s', (text, cents) => expect(parseMoney(text)).toBe(cents));
 
-  it.each(['', '.', 'abc', '1.234', '-5', '1e3', '12..3', '$', '4 2'])('refuses %j', (text) => expect(parseMoney(text)).toBeNull());
+  it.each(['', '.', 'abc', '1.234', '-5', '1e3', '12..3', '$', '4 2', '1,2345', '1,23,456', '12,3.4', 'Table 4 total 84.20', 'total'])('refuses %j', (text) => expect(parseMoney(text)).toBeNull());
 });
 
 describe('parsePercent', () => {

@@ -22,15 +22,33 @@ export interface SplitResult {
   shares: Share[];
 }
 
-/** Cents from what a person types: "42", "42.5", "$1,234.56", " 7.05 ". Null when it isn't an amount. */
-export function parseMoney(text: string): number | null {
-  const cleaned = text.trim().replace(/^\$/, '').replace(/,/g, '').trim();
+/** Cents from a plain amount: "42", "42.5", "$1,234.56", "42,50" (a decimal comma). Null when it isn't one. */
+function parsePlainAmount(text: string): number | null {
+  let cleaned = text.trim().replace(/^\$\s*/, '').replace(/\s*(usd|\$)$/i, '').trim();
+  // A comma followed by one or two digits at the end, with no point, is a decimal comma ("42,50"). Any other
+  // comma must group thousands ("1,234" or "1,234.56"), so "1,2345" is refused rather than guessed.
+  if (!cleaned.includes('.') && /^\d+,\d{1,2}$/.test(cleaned)) cleaned = cleaned.replace(',', '.');
+  else if (cleaned.includes(',')) {
+    if (!/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(cleaned)) return null;
+    cleaned = cleaned.replace(/,/g, '');
+  }
   const match = /^(\d*)(?:\.(\d{0,2}))?$/.exec(cleaned);
   if (!match || (match[1] === '' && !match[2])) return null;
   const dollars = match[1] === '' ? 0 : Number(match[1]);
   const cents = Number((match[2] ?? '').padEnd(2, '0'));
   const total = dollars * 100 + cents;
   return Number.isSafeInteger(total) ? total : null;
+}
+
+/**
+ * Cents from what a person types or pastes. A plain amount, or a line with words around exactly one amount,
+ * such as "Total: $84.20" or "84.20 USD" copied from a receipt. Null when there is no single clear amount.
+ */
+export function parseMoney(text: string): number | null {
+  const plain = parsePlainAmount(text);
+  if (plain !== null || !/[a-z]/i.test(text)) return plain;
+  const amounts = text.match(/\$?\s*\d[\d,]*(?:\.\d+)?/g) ?? [];
+  return amounts.length === 1 ? parsePlainAmount(amounts[0]) : null;
 }
 
 /** A tip percentage from what a person types, or null. */
