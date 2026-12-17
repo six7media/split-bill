@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "port": 8080,
+  "health": "/healthz",
+  "environment": { "PORT": "8080", "LINDBLUM_BASE_PATH": "/" },
+  "memory": "64m",
+  "read_only": true,
+  "readiness_seconds": 30
+}

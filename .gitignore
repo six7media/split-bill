@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+coverage/
+*.log
+.claude/settings.local.json
+.DS_Store
+
+# Extend for the chosen stack. Review before excluding legitimate source files.
+
+# Test and check output
+test-results/
+playwright-report/
+.lighthouseci/
+sbom.spdx.json

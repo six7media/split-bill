@@ -1,0 +1,29 @@
+# Runs the same check commands as local development (software standard); they come from project.manifest.json.
+# The scanners (gitleaks, osv-scanner, Semgrep, Trivy, Syft, ZAP) run on the work host, which provides them:
+# here they're listed in quality.ci_deferred with a reason, and every other configured check must really run
+# and pass (B-14). The release evidence still needs every mandatory check, scanners included, to pass.
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: hashFiles('package-lock.json') != ''
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        if: hashFiles('uv.lock') != ''
+      - name: Browsers for the Playwright checks
+        if: hashFiles('playwright.config.ts') != ''
+        run: npm ci && npx playwright install --with-deps chromium firefox webkit
+      - name: Checks
+        run: python3 scripts/run_checks.py --ci

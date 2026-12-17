@@ -1,0 +1,27 @@
+{
+  "name": "split-bill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Split a restaurant bill with the tip, to the exact cent",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "1.65.0",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "playwright-core": "1.65.0"
+  }
+}

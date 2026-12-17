@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Split the Bill</title>
+  <meta name="description" content="Split a restaurant bill with the tip, to the exact cent.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/app.css">
+</head>
+<body>
+  <a class="skip" href="#bill">Skip to the bill</a>
+  <main class="card">
+    <h1>Split the Bill</h1>
+    <p class="lede">Type the bill, pick a tip, say how many people. The shares add up to the exact cent.</p>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="bill">Bill amount</label>
+        <div class="money">
+          <span aria-hidden="true">$</span>
+          <input id="bill" name="bill" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00"
+                 aria-describedby="bill-error" spellcheck="false">
+        </div>
+        <p id="bill-error" class="error" role="alert" hidden></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>Tip</legend>
+        <div class="chips" id="tips">
+          <label><input type="radio" name="tip" value="0"><span>0%</span></label>
+          <label><input type="radio" name="tip" value="15"><span>15%</span></label>
+          <label><input type="radio" name="tip" value="18"><span>18%</span></label>
+          <label><input type="radio" name="tip" value="20" checked><span>20%</span></label>
+          <label><input type="radio" name="tip" value="25"><span>25%</span></label>
+          <label><input type="radio" name="tip" value="custom"><span>Other</span></label>
+        </div>
+        <div class="custom" id="custom-wrap" hidden>
+          <label for="custom-tip">Tip percent</label>
+          <input id="custom-tip" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 22"
+                 aria-describedby="tip-error">
+          <p id="tip-error" class="error" role="alert" hidden></p>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="people">People</label>
+        <div class="stepper">
+          <button type="button" id="fewer" aria-label="One fewer person">−</button>
+          <input id="people" name="people" type="number" inputmode="numeric" min="1" max="100" step="1" value="2">
+          <button type="button" id="more" aria-label="One more person">+</button>
+        </div>
+      </div>
+    </form>
+
+    <section class="result" aria-labelledby="result-title">
+      <h2 id="result-title" class="visually-hidden">Result</h2>
+      <p class="each" id="each" aria-live="polite">Enter the bill to see each share.</p>
+      <dl class="totals">
+        <div><dt>Tip</dt><dd id="tip-amount">$0.00</dd></div>
+        <div><dt>Total with tip</dt><dd id="total">$0.00</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer>
+    <p>Version <span id="version"></span> · Runs in your browser; nothing is sent or stored. ·
+      <a href="https://github.com/six7media/split-bill">Source (GPL-3.0-or-later)</a></p>
+  </footer>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

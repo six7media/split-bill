@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "kit_version": "0.9.1",
+  "project_id": "split-bill",
+  "display_name": "Split the Bill",
+  "slug": "split-bill",
+  "owner": "six7media",
+  "release_stage": "development",
+  "initial_prompt": "docs/INITIAL-PROMPT.md",
+  "plan": "docs/PLAN.md",
+  "design": {
+    "style_id": [
+      "plain-utility"
+    ],
+    "style_library": "style-library/styles",
+    "swaps": {
+      "palette": null,
+      "fonts": null,
+      "motion": []
+    },
+    "brand_source": "style-unless-intake-override",
+    "components": [
+      "skip-link",
+      "not-found",
+      "form-states"
+    ],
+    "optional_components": [],
+    "design_brief": "docs/PLAN.md",
+    "asset_ledger": "docs/PLAN.md",
+    "accessibility_target": "WCAG-2.2-AA",
+    "cursor_effects": "none-unless-meaningful-accessible-exception",
+    "component_inventory": "docs/PLAN.md",
+    "support": {
+      "browsers": "last 2 versions of Chrome, Firefox, Safari and Edge; iOS Safari and Android Chrome",
+      "viewports": "320-1920 CSS px",
+      "input": "touch, keyboard and pointer",
+      "unsupported": "Internet Explorer and pre-2023 Safari; shown a readable page, not a broken one"
+    },
+    "locales": [
+      "en-US"
+    ],
+    "components_not_applicable": {
+      "loading": "one static page with nothing to wait for",
+      "empty-state": "the result line asks for the bill until one is entered"
+    }
+  },
+  "web": {
+    "site": null,
+    "public_content": false,
+    "analytics": "off",
+    "account_timing": "none",
+    "emails": "none",
+    "onboarding": "one how-to line under the title",
+    "updates": "redeploy; version shown in the footer",
+    "jurisdictions": [
+      "US"
+    ]
+  },
+  "protocol_overrides": [],
+  "naming": {
+    "repository": "six7media/split-bill",
+    "package": "split-bill",
+    "service": "split",
+    "container": "split-bill",
+    "network": null,
+    "volume": null
+  },
+  "hosting": {
+    "development_server": "demo-host",
+    "development_url": "https://six7.pw/split/",
+    "production_server": "production-host",
+    "production_url": "https://split.six7media.net/",
+    "base_path": "/split/",
+    "proxy_prefix_behavior": "preserve",
+    "route_fragment": null,
+    "ingress_network": null,
+    "upstream_alias": null,
+    "deployment_lock": null,
+    "ingress_lock": null,
+    "first_target": "demo-host",
+    "first_deploy_approved": {
+      "demo-host": "owner, 2026-12-16 (-06:00): \"code this web app, deploy it to mognet, run tests, analysis, simulate users in live environment\""
+    }
+  },
+  "resources": {
+    "memory_mb": 64,
+    "cpu_limit": 0.25,
+    "storage_gb": 0.01,
+    "build_workers": 2,
+    "performance": {
+      "device": "mid-range phone (Lighthouse mobile preset)",
+      "network": "Lighthouse simulated slow 4G",
+      "lcp_ms": 2500,
+      "inp_ms": 200,
+      "cls": 0.1,
+      "js_budget_kb": 170,
+      "image_budget_kb": 500,
+      "measure": "npx lhci autorun"
+    }
+  },
+  "repository": {
+    "development_visibility": "private",
+    "public_source_url": "https://github.com/six7media/split-bill"
+  },
+  "licensing": {
+    "new_code_default": "GPL-3.0-or-later",
+    "selected_license": "GPL-3.0-or-later",
+    "third_party_notices": "THIRD-PARTY-NOTICES.md",
+    "public_source_required_at_production": true
+  },
+  "authority": {
+    "plan": "present-and-wait-for-owner-go",
+    "development_deployment": "redeploys automatically after green checks",
+    "production_deployment": "explicit-user-approval"
+  },
+  "release": {
+    "commit": null,
+    "tag": null,
+    "image_digest": null,
+    "source_artifact_checksum": null,
+    "observed_at": null,
+    "approval_reference": null
+  },
+  "verification": {
+    "check_command": "python3 scripts/run_checks.py",
+    "smoke_command": "npx playwright test tests/app.spec.ts",
+    "last_result": null
+  },
+  "quality": {
+    "profile": "web-frontend",
+    "tools": [
+      "Vite",
+      "TypeScript",
+      "ESLint",
+      "Vitest",
+      "Playwright",
+      "axe-core with @axe-core/playwright",
+      "Lighthouse CI",
+      "gitleaks",
+      "osv-scanner",
+      "Semgrep Community Edition",
+      "Syft"
+    ],
+    "commands": {
+      "setup": "npm ci",
+      "lint": "npx eslint .",
+      "types": "npx tsc --noEmit",
+      "test": "npx vitest run",
+      "build": "npm run build",
+      "accessibility": "npx playwright test tests/a11y.spec.ts",
+      "visual": null,
+      "motion": "python3 scripts/check_motion.py .",
+      "performance": "npx lhci autorun",
+      "secret-scan": "gitleaks git --redact --no-banner .",
+      "dependency-scan": "osv-scanner scan source -r .",
+      "sast": "semgrep scan --config p/default --metrics off --error",
+      "sbom": "syft dir:. -o spdx-json=sbom.spdx.json",
+      "container-scan": null,
+      "config-scan": null,
+      "dynamic-scan": null,
+      "e2e": "npx playwright test tests/app.spec.ts"
+    },
+    "runner": "scripts/run_checks.py",
+    "not_applicable": {
+      "container-scan": "not part of the web-frontend profile",
+      "config-scan": "not part of the web-frontend profile",
+      "dynamic-scan": "not part of the web-frontend profile",
+      "visual": "no pixel baselines: one small form page, reviewed from screenshots at each release"
+    },
+    "ci_deferred": {
+      "secret-scan": "the hosted runner has no scanners; the work host runs it for the release evidence",
+      "dependency-scan": "the hosted runner has no scanners; the work host runs it for the release evidence",
+      "sast": "the hosted runner has no scanners; the work host runs it for the release evidence",
+      "sbom": "the hosted runner has no scanners; the work host runs it for the release evidence"
+    }
+  },
+  "release_evidence": "release-evidence.json",
+  "exceptions": "exceptions.json",
+  "security": {
+    "review_triggers": [
+      "internet-facing"
+    ],
+    "review_record": "docs/SECURITY-REVIEW.md",
+    "last_reviewed_commit": null,
+    "data_map": "docs/DATA-MAP.md"
+  },
+  "status": "docs/STATUS.md",
+  "handoff": "HANDOFF.md"
+}

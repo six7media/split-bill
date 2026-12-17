@@ -1,0 +1,2 @@
+# Read by Lindblum's demo deployer. The app keeps no data.
+health: /healthz
