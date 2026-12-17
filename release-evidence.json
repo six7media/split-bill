@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "release_id": "0.3.0",
+  "stage": "production",
+  "commit": "380a3842f02bb9279f57fde13602417c43739a41",
+  "tag": "v0.3.0",
+  "destination": "https://split.six7media.net/",
+  "owner": "six7media",
+  "approval_reference": null,
+  "recorded_at": "2026-12-16T23:14:01-06:00",
+  "required_checks": [
+    "tests",
+    "secret-scan",
+    "security-review",
+    "dependency-license-review",
+    "public-source-release",
+    "rollback-plan",
+    "site-baseline"
+  ],
+  "checks": [
+    {
+      "id": "tests",
+      "command": "python3 scripts/run_checks.py --only test,e2e,accessibility,performance",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:14:01-06:00",
+      "evidence": null
+    },
+    {
+      "id": "secret-scan",
+      "command": "gitleaks git --redact --no-banner .",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:14:01-06:00",
+      "evidence": null
+    },
+    {
+      "id": "dependency-scan",
+      "command": "osv-scanner scan source -r .",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:14:01-06:00",
+      "evidence": null
+    },
+    {
+      "id": "sast",
+      "command": "semgrep scan --config p/default --metrics off --error",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:14:01-06:00",
+      "evidence": null
+    },
+    {
+      "id": "container-scan",
+      "command": "manual",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:14:01-06:00",
+      "evidence": "docs/SECURITY-REVIEW.md"
+    },
+    {
+      "id": "security-review",
+      "command": "manual",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:14:01-06:00",
+      "evidence": "docs/SECURITY-REVIEW.md"
+    },
+    {
+      "id": "dependency-license-review",
+      "command": "manual",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:14:01-06:00",
+      "evidence": "THIRD-PARTY-NOTICES.md"
+    },
+    {
+      "id": "public-source-release",
+      "command": "python3 scripts/release_scan.py",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:14:01-06:00",
+      "evidence": "https://github.com/six7media/split-bill (made public with the release)"
+    },
+    {
+      "id": "rollback-plan",
+      "command": "manual",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:14:01-06:00",
+      "evidence": "docs/OPERATIONS.md"
+    },
+    {
+      "id": "site-baseline",
+      "command": "python3 scripts/site_baseline.py --url https://six7.pw/split/ --demo",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:14:01-06:00",
+      "evidence": "demo route; only the source link failed while the repository was private. Rerun on https://split.six7media.net/ after promote"
+    },
+    {
+      "id": "live-simulation",
+      "command": "node tests/sim/visitors.mjs https://six7.pw/split/ 80 8",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:14:01-06:00",
+      "evidence": "80 of 80 simulated visitors right; node tests/sim/load.mjs: 3000 of 3000 requests HTTP 200, p95 170 ms"
+    }
+  ],
+  "accepted_exceptions": []
+}

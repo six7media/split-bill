@@ -3,6 +3,7 @@
 Review status: complete
 
 - Reviewed: the release that first deploys to `https://six7.pw/split/`; Claude Code, 2026-12-16 (-06:00). First review.
+- Reviewed: v0.3.0 for production at `https://split.six7media.net/`; Claude Code, 2026-12-16 (-06:00). The Copy summary button writes only to the clipboard, on a click.
 
 ## Triggers present
 
@@ -30,4 +31,4 @@ Not applicable: SSRF, redirects, uploads, deserialization, sessions, CSRF, autho
 
 ## Findings
 
-None open.
+None open on 2026-12-16 for v0.3.0 (`380a3842f02b`): `secret-scan`, `dependency-scan` and `sast` pass, and Trivy finds no high or critical issue in the container image (Alpine 3.24.4). The production release adds the route `https://split.six7media.net/`, which serves the same image at the domain root.

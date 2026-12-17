@@ -1,0 +1,13 @@
+{
+  "app": "split",
+  "commit": "380a3842f02bb9279f57fde13602417c43739a41",
+  "config_sha256": "4d95a4d3b67e0cf7684971c9637a673e6a7c4bcf80cc2e8ce5e445df2a1e67fa",
+  "image_id": "fba25d7e6f1bf5694ddd02f58befc059cebf5e1f8f6bd99dbae5656020579e0d",
+  "migration": "none",
+  "previous": null,
+  "repository": "six7media/split-bill",
+  "route": "split.six7media.net",
+  "schema": 1,
+  "target": "chocobo-forest",
+  "version": "0.3.0"
+}
