@@ -5,7 +5,7 @@
   "display_name": "Split the Bill",
   "slug": "split-bill",
   "owner": "six7media",
-  "release_stage": "development",
+  "release_stage": "production",
   "initial_prompt": "docs/INITIAL-PROMPT.md",
   "plan": "docs/PLAN.md",
   "design": {
@@ -99,7 +99,7 @@
     }
   },
   "repository": {
-    "development_visibility": "private",
+    "development_visibility": "public",
     "public_source_url": "https://github.com/six7media/split-bill"
   },
   "licensing": {
@@ -114,12 +114,12 @@
     "production_deployment": "explicit-user-approval"
   },
   "release": {
-    "commit": null,
-    "tag": null,
-    "image_digest": null,
+    "commit": "380a3842f02bb9279f57fde13602417c43739a41",
+    "tag": "v0.3.0",
+    "image_digest": "fba25d7e6f1bf5694ddd02f58befc059cebf5e1f8f6bd99dbae5656020579e0d",
     "source_artifact_checksum": null,
-    "observed_at": null,
-    "approval_reference": null
+    "observed_at": "2026-12-16T23:18:40-06:00",
+    "approval_reference": "owner in chat, 2026-12-16 23:16 (-06:00): \"go split 0.3.0\""
   },
   "verification": {
     "check_command": "python3 scripts/run_checks.py",

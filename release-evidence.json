@@ -6,7 +6,7 @@
   "tag": "v0.3.0",
   "destination": "https://split.six7media.net/",
   "owner": "six7media",
-  "approval_reference": null,
+  "approval_reference": "owner in chat, 2026-12-16 23:16 (-06:00): \"go split 0.3.0\"",
   "recorded_at": "2026-12-16T23:14:01-06:00",
   "required_checks": [
     "tests",
@@ -83,10 +83,10 @@
     },
     {
       "id": "site-baseline",
-      "command": "python3 scripts/site_baseline.py --url https://six7.pw/split/ --demo",
+      "command": "python3 scripts/site_baseline.py --url https://split.six7media.net/",
       "result": "pass",
-      "ran_at": "2026-12-16T23:14:01-06:00",
-      "evidence": "demo route; only the source link failed while the repository was private. Rerun on https://split.six7media.net/ after promote"
+      "ran_at": "2026-12-16T23:18:40-06:00",
+      "evidence": "production route: all checks pass"
     },
     {
       "id": "live-simulation",
@@ -94,6 +94,13 @@
       "result": "pass",
       "ran_at": "2026-12-16T23:14:01-06:00",
       "evidence": "80 of 80 simulated visitors right; node tests/sim/load.mjs: 3000 of 3000 requests HTTP 200, p95 170 ms"
+    },
+    {
+      "id": "production-verification",
+      "command": "BASE_URL=https://split.six7media.net/ npx playwright test tests/app.spec.ts tests/a11y.spec.ts; node tests/sim/visitors.mjs https://split.six7media.net/ 30 5",
+      "result": "pass",
+      "ran_at": "2026-12-16T23:18:40-06:00",
+      "evidence": "50 browser tests passed; 30 of 30 simulated visitors right"
     }
   ],
   "accepted_exceptions": []
